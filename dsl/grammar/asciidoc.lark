@@ -1,0 +1,8 @@
+start: asciidoc_block+
+asciidoc_block: ASCIIDOC_START asciidoc_content ASCIIDOC_END
+
+// ví dụ AsciiDoc block bắt đầu bằng `[source]` hoặc `----`
+ASCIIDOC_START: /\[source.*?\]\n----/
+ASCIIDOC_END: /----/
+
+asciidoc_content: /(?s).+?(?=----)/

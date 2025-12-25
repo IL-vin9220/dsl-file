@@ -1,0 +1,9 @@
+start: code_block+
+// match bắt đầu code block, ví dụ có ``` hoặc code[lang]:
+code_block: CODE_START code_content CODE_END
+
+CODE_START: /```[^\n]*/    // hoặc /code\[.*?\]:/
+CODE_END: /```/             // hoặc kết thúc block
+
+// match mọi ký tự, bao gồm newline
+code_content: /(?s).+?/

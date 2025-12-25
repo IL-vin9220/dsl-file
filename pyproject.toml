@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "noteos-core"
+version = "0.1.0"
+description = "DSL-based multi-view note engine"
+authors = [{name="Dung Nguyen"}]
+requires-python = ">=3.10"
+
+dependencies = [
+  "lark",
+  "pydantic",
+  "matplotlib"
+]
+
+[project.scripts]
+noteos-core = "noteos.main:run"

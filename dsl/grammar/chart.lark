@@ -1,0 +1,9 @@
+start: chart_block+
+chart_block: CHART_START chart_content CHART_END
+
+// giả sử chart bắt đầu bằng 'chart:' và kết thúc bằng dòng trống hoặc EOF
+CHART_START: /chart:/  
+CHART_END: /:chart/   // dừng khi gặp dòng trống hoặc kết thúc file
+
+// match mọi ký tự trong chart block
+chart_content: /(?s).+?(?=\n\n|$)/

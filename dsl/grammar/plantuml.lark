@@ -1,0 +1,7 @@
+start: plantuml_block+
+plantuml_block: PLANTUML_START plantuml_content PLANTUML_END
+
+PLANTUML_START: /@startuml/
+PLANTUML_END: /@enduml/
+
+plantuml_content: /(?s).+?(?=@enduml)/

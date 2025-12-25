@@ -1,0 +1,13 @@
+start: video_block+
+video_block: "video(" VIDEO_SRC ")" WS? video_options?
+VIDEO_SRC: /[^\)]+/
+video_options: "[" option_list "]"
+option_list: option ("," option)*
+option: "align=" ("left"|"center"|"right")
+      | "caption=" /[^\],]+/
+      | "autoplay"        // nếu có chữ này thì bật autoplay
+      | "controls"        // hiển thị controls
+      | "width=" /\d+/
+      | "height=" /\d+/
+
+WS: /[ \t]+/

@@ -1,0 +1,10 @@
+start: calc_block+
+calc_block: "calc:" WS? calc_expr "\n"
+?calc_expr: number (operator number)*
+operator: "+"|"-"|"*"|"/"|"^"
+number: INT | FLOAT
+INT: /[0-9]+/
+
+FLOAT: /[0-9]+\.[0-9]+/
+
+WS: /[ \t]+/

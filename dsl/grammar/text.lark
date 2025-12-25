@@ -1,0 +1,15 @@
+start: text_block+
+text_block: (alignment? inline_text ("\n"+inline_text)*) "\n"
+
+?inline_text: /[^\n\[\]\*\_`<>]+/   // plain text
+           | bold
+           | italic
+           | highlight
+           | inline_code
+
+bold: "**" /[^\*]+/ "**"
+italic: "_" /[^_]+/ "_"
+highlight: "==" /[^=]+/ "=="
+inline_code: "`" /[^`]+/ "`"
+
+alignment: "align(" ("left"|"center"|"right") ")"

@@ -1,0 +1,60 @@
+start: link_block+
+
+link_block: complex_link | simple_link
+
+complex_link: "link(" WS* LINK_TYPE WS* ":" WS* URL WS* ")" preview?
+simple_link: "link" WS+ URL
+
+LINK_TYPE: /local|web|global/i
+URL: /https?:\/\/\S+/
+preview: WS+ "preview(" WS* URL WS* ")"
+
+%import common.WS
+%ignore WS
+
+
+mình nói lại quy tắc chút
+1. code_block: start = end = code[<language>] 
+
+2. table_block: start = @table_start, end = @table_end, trong table có head và body, trong body có row, luật là: 
+@T_head[head1, head2, head3] hoặc là
+@T_head/*
+<trong này có thể viết trên cùng dòng hoặc nhiều dòng, ví dụ bên dưới>
+head1, head2, head3
+hoặc
+head1,
+head2,
+head3
+@*/T_head
+
+với body do có nhiều row nên cần triển khai luôn
+@T_body/*
+@T_row[text1, text2, text3]
+@T_row[text1, text2, text3]
+@*/T_body
+
+3. chart_block: cần xác định luôn là loại biểu đồ gì, nội dung trong thì có 3 phần
+@chart_start[<line, bar, pie>]
+<nếu là line chart>
+line_x[text1, text2, text3] hoặc line_x[text1, text3, 5 <giải thích: 5 này là chia thành 5 phần bằng nhau>]
+line_y[text1, text2, text3] hoặc line_y[text1, text3, 5 <giải thích: 5 này là chia thành 5 phần bằng nhau>]
+object[{name: object1, value:[]}]
+@chart_end
+
+4. plantuml_block: như plantuml
+5. asciidoc_block: như asciidoc
+6. calc_block: tính toán biểu thức, có các toán tử: +, -, *, /, ^ hoặc kết hợp nhiều toán tử
+quy tắc: bắt buộc phải có dấu "=", nếu muốn hiển thị thì đặt trong ngoặt nhọn {}
+ví dụ:
+- tính bình thường: =((8*3+7/2)^(5*3/2))^1.6
+- vừa tính vừa hiển thị: ={7*2+6}=  `cái này là vừa tính 7*2+6 và hiển thị là: 7*2+6= <kết quả>; format là "=" đầu tiên là bắt buộc, {<hiển thị bên trong này vừa là tính vừa là hiển thị>}, "=" thứ 2 là dấu = của biểu thức`
+7. link_block: có format là 1 chuỗi liên kề không khoảng trắng có chứa cả "/" và .<abc>
+ví dụ:
+- local: D:/note.txt
+- website/global: https://www.youtube.com hoặc http://www.fa.net
+8. symbol_block: là 1 ký tự đứng riêng(trước và sau đều có khoảng trắng) hoặc 1 chuỗi các ký tự liền kề đứng riêng
+ví dụ:
+@ tên
+/@...<>
+9. text_block: tất cả những cái còn lại không phải 8 cái trên thuộc vào text
+

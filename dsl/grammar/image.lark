@@ -1,0 +1,11 @@
+start: image_block+
+image_block: "image(" IMAGE_SRC ")" WS? image_options?
+IMAGE_SRC: /[^\)]+/
+image_options: "[" option_list "]"
+option_list: option ("," option)*
+option: "align=" ("left"|"center"|"right")
+      | "caption=" /[^\],]+/
+      | "width=" /\d+/
+      | "height=" /\d+/
+
+WS: /[ \t]+/

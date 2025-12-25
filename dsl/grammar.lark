@@ -1,0 +1,28 @@
+// main DSL, import tất cả subgrammar
+start: statement*
+
+?statement:table_block
+          | calc_block
+          | code_block
+          | plantuml_block
+          | asciidoc_block
+          | chart_block
+          | link_block
+          | image_block
+          | video_block
+
+// import subgrammars
+%import table.table_block
+%import calc.calc_block
+%import code.code_block
+%import plantuml.plantuml_block
+%import asciidoc.asciidoc_block
+%import chart.chart_block
+%import link.link_block
+%import heading.heading_block
+%import video.video_block
+%import image.image_block
+
+// ignore whitespace và newline globally
+%ignore /[ \t]+/
+%ignore /(\r?\n)+/
